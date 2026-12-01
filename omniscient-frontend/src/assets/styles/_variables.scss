@@ -1,0 +1,220 @@
+// 颜色系统 - CSS变量
+:root {
+  // 主色
+  --color-primary: #4b6cb7;
+  --color-secondary: #7b4397;
+  --color-success: #52c41a;
+  --color-warning: #faad14;
+  --color-error: #f5222d;
+  --color-info: #3498db;
+  
+  // 中性色
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-gray-1: #f8fafc;
+  --color-gray-2: #e4edf5;
+  --color-gray-3: #d0dae6;
+  --color-gray-4: #a0aec0;
+  --color-gray-5: #718096;
+  --color-gray-6: #4a5568;
+  --color-gray-7: #2d3748;
+  --color-gray-8: #1a202c;
+  
+  // 背景色
+  --color-bg: #f8fafc;
+  --color-card-bg: #ffffff;
+  --color-sidebar-bg: linear-gradient(180deg, #f9f9f9 0%, #ffffff 100%);
+  
+  // 字体
+  --font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-xxl: 24px;
+  
+  // 间距
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-base: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  
+  // 边框圆角
+  --border-radius-sm: 4px;
+  --border-radius-base: 8px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 24px;
+  
+  // 阴影
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-base: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+  
+  // 渐变
+  // --gradient-primary: linear-gradient(135deg, #4b6cb7 0%, #7b4397 100%);
+  --gradient-primary: linear-gradient(135deg, #4299e1 0%, #9f7aea 100%);
+  --gradient-secondary: linear-gradient(135deg, #3498db 0%, #2ecc71 100%);
+}
+
+// Sass变量（兼容旧语法）
+$primary-color: var(--color-primary);
+$secondary-color: var(--color-secondary);
+$success-color: var(--color-success);
+$warning-color: var(--color-warning);
+$error-color: var(--color-error);
+$info-color: var(--color-info);
+
+$white: var(--color-white);
+$black: var(--color-black);
+
+$gray-1: var(--color-gray-1);
+$gray-2: var(--color-gray-2);
+$gray-3: var(--color-gray-3);
+$gray-4: var(--color-gray-4);
+$gray-5: var(--color-gray-5);
+$gray-6: var(--color-gray-6);
+$gray-7: var(--color-gray-7);
+$gray-8: var(--color-gray-8);
+
+$bg-color: var(--color-bg);
+$card-bg: var(--color-card-bg);
+$sidebar-bg: var(--color-sidebar-bg);
+
+$font-family: var(--font-family);
+$font-size-xs: var(--font-size-xs);
+$font-size-sm: var(--font-size-sm);
+$font-size-base: var(--font-size-base);
+$font-size-lg: var(--font-size-lg);
+$font-size-xl: var(--font-size-xl);
+$font-size-xxl: var(--font-size-xxl);
+
+$spacing-xs: var(--spacing-xs);
+$spacing-sm: var(--spacing-sm);
+$spacing-base: var(--spacing-base);
+$spacing-lg: var(--spacing-lg);
+$spacing-xl: var(--spacing-xl);
+$spacing-xxl: var(--spacing-xxl);
+
+$border-radius-sm: var(--border-radius-sm);
+$border-radius-base: var(--border-radius-base);
+$border-radius-lg: var(--border-radius-lg);
+$border-radius-xl: var(--border-radius-xl);
+
+$shadow-sm: var(--shadow-sm);
+$shadow-base: var(--shadow-base);
+$shadow-lg: var(--shadow-lg);
+
+$gradient-primary: var(--gradient-primary);
+$gradient-secondary: var(--gradient-secondary);
+
+// 获取颜色的函数
+@function get-color($color-name) {
+  @return var(--color-#{$color-name});
+}
+
+@function get-gray($level) {
+  @return var(--color-gray-#{$level});
+}
+
+// 动画时长
+$transition-fast: 0.2s;
+$transition-base: 0.3s;
+$transition-slow: 0.5s;
+$transition-very-slow: 1s;
+
+// 缓动函数
+$ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+$ease-in-out-back: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+// 导出CSS变量
+:root {
+  // 动画时长
+  --transition-fast: #{$transition-fast};
+  --transition-base: #{$transition-base};
+  --transition-slow: #{$transition-slow};
+  
+  // 渐变动画
+  --gradient-animation-speed: 3s;
+}
+
+// Sass变量
+$ease-in-out: var(--ease-in-out, cubic-bezier(0.4, 0, 0.2, 1));
+$ease-out-back: var(--ease-out-back, cubic-bezier(0.34, 1.56, 0.64, 1));
+
+// 颜色值映射表（用于将CSS变量名映射到实际颜色值）
+$color-values: (
+  'primary': #4b6cb7,
+  'secondary': #7b4397,
+  'success': #52c41a,
+  'warning': #faad14,
+  'error': #f5222d,
+  'info': #3498db,
+  'white': #ffffff,
+  'black': #000000,
+  'gray-1': #f8fafc,
+  'gray-2': #e4edf5,
+  'gray-3': #d0dae6,
+  'gray-4': #a0aec0,
+  'gray-5': #718096,
+  'gray-6': #4a5568,
+  'gray-7': #2d3748,
+  'gray-8': #1a202c
+);
+
+// RGB 值映射表（用于rgba计算）
+$color-rgb-values: (
+  'primary': (75, 108, 183),
+  'secondary': (123, 67, 151),
+  'success': (82, 196, 26),
+  'warning': (250, 173, 20),
+  'error': (245, 34, 45),
+  'info': (52, 152, 219),
+  'white': (255, 255, 255),
+  'black': (0, 0, 0),
+  'gray-1': (248, 250, 252),
+  'gray-2': (228, 237, 245),
+  'gray-3': (208, 218, 230),
+  'gray-4': (160, 174, 192),
+  'gray-5': (113, 128, 150),
+  'gray-6': (74, 85, 104),
+  'gray-7': (45, 55, 72),
+  'gray-8': (26, 32, 44)
+);
+
+// 辅助函数：从颜色名称获取实际颜色值
+@function get-color-value($color-name) {
+  @if map-has-key($color-values, $color-name) {
+    @return map-get($color-values, $color-name);
+  }
+  @warn "Color value '#{$color-name}' not found in $color-values map";
+  @return null;
+}
+
+// 辅助函数：从颜色名称获取RGB值
+@function get-color-rgb($color-name) {
+  @if map-has-key($color-rgb-values, $color-name) {
+    @return map-get($color-rgb-values, $color-name);
+  }
+  @warn "RGB value for '#{$color-name}' not found in $color-rgb-values map";
+  @return null;
+}
+
+@function rgba-from-color($color-name, $alpha: 1) {
+  @if map-has-key($color-rgb-values, $color-name) {
+    $rgb-values: map-get($color-rgb-values, $color-name);
+    
+    // 分别提取 R, G, B 值
+    $red: nth($rgb-values, 1);
+    $green: nth($rgb-values, 2);
+    $blue: nth($rgb-values, 3);
+    
+    @return rgba($red, $green, $blue, $alpha);
+  }
+  
+  @warn "Color '#{$color-name}' not found in RGB map";
+  @return rgba(#000, $alpha);
+}

@@ -1,0 +1,96 @@
+// 实用类
+.flex-center {
+  @include mixins.flex-center;
+}
+
+.flex-column {
+  @include mixins.flex-column;
+}
+
+.flex-between {
+  @include mixins.flex-between;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-ellipsis {
+  @include mixins.text-ellipsis;
+}
+
+// 间距类
+.mt-1 { margin-top: var(--spacing-xs); }
+.mt-2 { margin-top: var(--spacing-sm); }
+.mt-3 { margin-top: var(--spacing-base); }
+.mt-4 { margin-top: var(--spacing-lg); }
+.mt-5 { margin-top: var(--spacing-xl); }
+
+.mb-1 { margin-bottom: var(--spacing-xs); }
+.mb-2 { margin-bottom: var(--spacing-sm); }
+.mb-3 { margin-bottom: var(--spacing-base); }
+.mb-4 { margin-bottom: var(--spacing-lg); }
+.mb-5 { margin-bottom: var(--spacing-xl); }
+
+.ml-1 { margin-left: var(--spacing-xs); }
+.ml-2 { margin-left: var(--spacing-sm); }
+.ml-3 { margin-left: var(--spacing-base); }
+
+.mr-1 { margin-right: var(--spacing-xs); }
+.mr-2 { margin-right: var(--spacing-sm); }
+.mr-3 { margin-right: var(--spacing-base); }
+
+.p-1 { padding: var(--spacing-xs); }
+.p-2 { padding: var(--spacing-sm); }
+.p-3 { padding: var(--spacing-base); }
+.p-4 { padding: var(--spacing-lg); }
+.p-5 { padding: var(--spacing-xl); }
+
+// 过渡动画
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-up-enter-active,
+.slide-up-leave-active {
+  transition: all 0.3s ease;
+}
+
+.slide-up-enter-from,
+.slide-up-leave-to {
+  transform: translateY(20px);
+  opacity: 0;
+}
+
+// 响应式容器
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--spacing-base);
+  
+  @include mixins.respond-to('sm') {
+    max-width: 540px;
+  }
+  
+  @include mixins.respond-to('md') {
+    max-width: 720px;
+  }
+  
+  @include mixins.respond-to('lg') {
+    max-width: 960px;
+  }
+  
+  @include mixins.respond-to('xl') {
+    max-width: 1140px;
+  }
+  
+  @include mixins.respond-to('xxl') {
+    max-width: 1320px;
+  }
+}

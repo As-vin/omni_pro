@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: ${APP_NAME:全方位自研服务}   # 服务名称
+  jackson:
+    # 序列化配置
+    serialization:
+      indent_output: true                  # 格式化输出
+      fail_on_empty_beans: false           # 允许序列化空对象（默认true，空对象会抛异常）
+      write-dates-as-timestamps: false     # 日期不序列化为时间戳（默认true）
+      write-null-map-values: false
+    # 反序列化配置
+    deserialization:
+      fail_on_unknown_properties: false    # 忽略JSON中不存在的Java对象字段（默认true，会抛异常）
+    date-format: yyyy-MM-dd HH:mm:ss       # 全局日期序列化格式
+    time-zone: Asia/Shanghai               # 设置时区（避免日期序列化出现8小时差）
+    default-property-inclusion: non_null   # 序列化时忽略null值字段（可选：non_empty/non_absent等）
+springdoc:
+  api-docs:
+    enabled: true

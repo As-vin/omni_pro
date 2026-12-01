@@ -1,0 +1,98 @@
+server:
+  port: ${APP_PORT:1997}  # 端口号
+  servlet:
+    context-path: ${SERVLET_CONTEXT_PATH:}
+# 开发环境的redis配置
+redis:
+  host: ${REDIS_IP:127.0.0.1}
+  port: ${REDIS_PORT:31637}
+  password: ${REDIS_PWD:}
+  database: 1
+
+spring:
+  # 数据源配置
+  datasource:
+    jdbc-url: jdbc:mysql://localhost:3306/omni?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: ${OMNI_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver  # MySQL驱动
+    # Hikari连接池配置
+    hikari:
+      maximum-pool-size: 20  # 最大连接数
+      minimum-idle: 5  # 最小空闲连接数
+      connection-timeout: 30000  # 连接超时时间（毫秒）
+      idle-timeout: 600000  # 空闲连接超时时间
+      max-lifetime: 1800000  # 连接最大生命周期
+      connection-test-query: SELECT 1  # 连接测试SQL
+  # JPA配置（可选，如果不需要JPA可以去掉）
+  #  jpa:
+  #    show-sql: true  # 显示SQL
+  #    properties:
+  #      hibernate:
+  #        format_sql: true  # 格式化SQL
+
+jwt:
+  # 密钥
+  secret: ${OMNI_JWT_SECRET}
+  # token有效时间，1小时计算方式（60 * 60 * 1000）ms
+  # 短效Token
+  access-token-expiration: 10800000    # 3小时
+  # 长效Token（暂时没用到）
+  refresh-token-expiration: 21600000  # 6小时
+
+# 雪花算法配置
+snowflake:
+  enabled: true  # 是否启用雪花算法
+
+  # 标准版本配置
+  epoch: 1759075200000  # 起始时间戳（2025-09-29 00:00:00）
+  worker-id: -1  # 机器ID，-1表示自动生成（0-1023）
+  max-clock-backward-ms: 1000  # 时钟回拨容忍时间（毫秒）
+  wait-on-clock-backward: true  # 时钟回拨时是否等待
+
+  # 扩展版本配置（如果需要）
+  extended: false  # 是否使用扩展版本（包含数据中心ID）
+  datacenter-id: 0  # 数据中心ID（0-31），仅extended=true时有效
+
+#日志级别由高到低 ERROR、WARN、INFO、DEBUG，默认info
+logging:
+  level:
+    # 优先级 完整类名 > 包路径 > 根级别
+    org.springframework.web: WARN
+    # 方式1：使用类名，只对这个类生效
+    com.as.ky.omniscient.aspect.com.as.ky.omniscient.aspect.JdbcTemplateAspect: DEBUG
+    # 方式2：使用Logger名称，在代码中创建Logger时指定的名称
+    SQL-MONITOR: DEBUG
+    # 方式3：包路径配置，对包下所有类生效
+    com.as.ky.omniscient.aspect: INFO
+    # 方式4：根日志级别，对所有Logger生效（除非被覆盖）
+    root: ${LOG_LEVEL:INFO}
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] [traceId:%X{traceId}] [userId:%X{userId}] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/app.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
+
+# actuator 监控配置
+management:
+  server:
+    port: -1
+  endpoints:
+    web:
+      exposure:
+        #默认值访问health,info端点  用*可以包含全部端点
+        include: "*"
+      cors:
+        allowed-origins: "*"
+        allowed-methods: GET,POST
+    enabled-by-default: ${MPM_HEALTH:false}
+  endpoint:
+    health:
+      show-details: always #获得健康检查中所有指标的详细信息
+
+password:
+  expiryMonths: 3  # 密码过期时间（3个月）

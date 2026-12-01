@@ -1,0 +1,238 @@
+// 布局混合
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+// 文本混合
+@mixin text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin text-gradient($gradient: var(--gradient-primary)) {
+  background: $gradient;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// 卡片混合
+@mixin card {
+  background: var(--color-card-bg);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-base);
+}
+
+@mixin card-with-header {
+  @include card;
+  
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--gradient-primary);
+  }
+}
+
+// 按钮混合
+@mixin btn-primary {
+  background: var(--gradient-primary);
+  border: none;
+  border-radius: var(--border-radius-base);
+  color: var(--color-white);
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+  
+  &:hover {
+    opacity: 0.9;
+  }
+  
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+// 响应式断点
+$breakpoints: (
+  'xs': 0,
+  'sm': 576px,
+  'md': 768px,
+  'lg': 992px,
+  'xl': 1200px,
+  'xxl': 1400px
+);
+
+@mixin respond-to($breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
+    @media (min-width: map-get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @warn "断点 `#{$breakpoint}` 不存在。可用的断点: #{map-keys($breakpoints)}";
+  }
+}
+
+// 动画混合
+@mixin fade-in($duration: 0.3s) {
+  animation: fadeIn $duration ease-in-out;
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@mixin slide-in-up($duration: 0.3s) {
+  animation: slideInUp $duration ease-out;
+  
+  @keyframes slideInUp {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+// 滚动条样式混合
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: var(--color-gray-2);
+    border-radius: 3px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-gray-4);
+    border-radius: 3px;
+    
+    &:hover {
+      background: var(--color-gray-5);
+    }
+  }
+}
+
+
+// 渐变文本混合
+@mixin gradient-text($gradient: var(--gradient-primary)) {
+  background: $gradient;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// 悬停浮起效果
+@mixin hover-lift($amount: -4px) {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  &:hover {
+    transform: translateY($amount);
+  }
+}
+
+// 霓虹辉光效果
+@mixin neon-glow($color: vars.get-color('primary'), $blur: 10px) {
+  box-shadow: 
+    0 0 $blur $color,
+    0 0 ($blur * 2) rgba($color, 0.5),
+    0 0 ($blur * 3) rgba($color, 0.3);
+}
+
+// 渐变背景动画
+@mixin gradient-animation($angle: 135deg, $speed: 3s) {
+  background-size: 400% 400%;
+  animation: gradientShift $speed ease infinite;
+  
+  @keyframes gradientShift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+}
+
+
+// Logo旋转动画
+@mixin logo-spin($duration: 0.6s) {
+  animation: logoSpin $duration cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  @keyframes logoSpin {
+    0% {
+      transform: scale(1) rotate(0deg);
+    }
+    50% {
+      transform: scale(1.2) rotate(180deg);
+    }
+    100% {
+      transform: scale(1) rotate(360deg);
+    }
+  }
+}
+
+// 脉动动画
+@mixin pulse-animation($color: vars.get-color('primary'), $duration: 2s) {
+  animation: pulse $duration infinite;
+  
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba($color, 0.4);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba($color, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba($color, 0);
+    }
+  }
+}
+
+// 下拉菜单动画
+@mixin slide-down-animation($duration: 0.3s) {
+  animation: slideDown $duration cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

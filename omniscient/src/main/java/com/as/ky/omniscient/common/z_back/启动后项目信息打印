@@ -1,0 +1,348 @@
+/**
+ * TODO 以下是项目启动后，控制台输出项目信息的几种样式
+ * 1. 简单彩色输出；2. 光污染；3. 简化颜色；4. 彩虹颜色
+ */
+System.setOut(new PrintStream(System.out, true, "UTF-8"));
+System.out.println("控制台编码: " + System.getProperty("console.encoding"));
+System.out.println("文件编码: " + System.getProperty("file.encoding"));
+System.out.println("默认编码: " + Charset.defaultCharset());
+
+// 测试表情符号
+System.out.println("测试表情: 🎉🎊✨🌟🎇");
+..........................................简单彩色输出....................................................................
+package com.as.ky.omniscient.config;
+
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.env.Environment;
+import org.springframework.stereotype.Component;
+
+import java.net.InetAddress;
+
+/**
+ * @ClassName ServerInfoApplicationRunner
+ * @Description TODO
+ * @Author ***shenjinwen***
+ * @Date 2025/12/11
+ * @Version 1.0
+ */
+@Component
+public class ServerInfoApplicationRunner implements ApplicationRunner {
+    private final Environment environment;
+
+    public ServerInfoApplicationRunner(Environment environment) {
+        this.environment = environment;
+    }
+
+    @Override
+    public void run(ApplicationArguments args) throws Exception {
+        String port = environment.getProperty("server.port", "8080");
+        String ip = InetAddress.getLocalHost().getHostAddress();
+        String contextPath = environment.getProperty("server.servlet.context-path", "");
+
+        // 彩色输出
+        String reset = "\u001B[0m";
+        String green = "\u001B[32m";
+        String blue = "\u001B[34m";
+        String yellow = "\u001B[33m";
+
+        System.out.println(green +
+                "\n" +
+                "  ╔══════════════════════════════════════════════════════════════╗\n" +
+                "  ║                    " + yellow + "🚀 应用启动成功" + green + "                           ║\n" +
+                "  ╠══════════════════════════════════════════════════════════════╣\n" +
+                "  ║ " + blue + "📍 服务器信息" + green + "                                           ║\n" +
+                "  ║   IP地址: " + String.format("%-45s", ip) + green + "║\n" +
+                "  ║   端口号: " + String.format("%-45s", port) + green + "║\n" +
+                "  ║   上下文: " + String.format("%-45s", contextPath.isEmpty() ? "/" : contextPath) + green + "║\n" +
+                "  ║                                                              ║\n" +
+                "  ║ " + blue + "🌐 访问地址" + green + "                                               ║\n" +
+                "  ║   本地: " + yellow + "http://localhost:" + port + contextPath + green + String.format("%" + (30-contextPath.length()) + "s", "") + "║\n" +
+                "  ║   网络: " + yellow + "http://" + ip + ":" + port + contextPath + green + String.format("%" + (26-ip.length()-contextPath.length()) + "s", "") + "║\n" +
+                "  ╚══════════════════════════════════════════════════════════════╝\n" + reset);
+    }
+}
+
+
+...........................................光污染........................................................................
+
+package com.as.ky.omniscient.config;
+
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.env.Environment;
+import org.springframework.stereotype.Component;
+
+import java.net.InetAddress;
+import java.util.Date;
+
+/**
+ * @ClassName ServerInfoApplicationRunner
+ * @Description TODO
+ * @Author ***shenjinwen***
+ * @Date 2025/12/11
+ * @Version 1.0
+ */
+@Component
+public class ServerInfoApplicationRunner implements ApplicationRunner {
+    private final Environment environment;
+
+    // ANSI颜色代码
+    private static final String RESET = "\u001B[0m";
+    private static final String BLACK = "\u001B[30m";
+    private static final String RED = "\u001B[31m";
+    private static final String GREEN = "\u001B[32m";
+    private static final String YELLOW = "\u001B[33m";
+    private static final String BLUE = "\u001B[34m";
+    private static final String PURPLE = "\u001B[35m";
+    private static final String CYAN = "\u001B[36m";
+    private static final String WHITE = "\u001B[37m";
+
+    // 背景色
+    private static final String BG_BLUE = "\u001B[44m";
+    private static final String BG_GREEN = "\u001B[42m";
+    private static final String BG_YELLOW = "\u001B[43m";
+
+    // 样式
+    private static final String BOLD = "\u001B[1m";
+    private static final String UNDERLINE = "\u001B[4m";
+
+    public ServerInfoApplicationRunner(Environment environment) {
+        this.environment = environment;
+    }
+
+    @Override
+    public void run(org.springframework.boot.ApplicationArguments args) throws Exception {
+        String port = environment.getProperty("server.port", "8080");
+        String contextPath = environment.getProperty("server.servlet.context-path", "");
+        String appName = environment.getProperty("spring.application.name", "Unknown Application");
+
+        String ip = InetAddress.getLocalHost().getHostAddress();
+        String hostName = InetAddress.getLocalHost().getHostName();
+
+        String baseUrl = "http://" + ip + ":" + port + contextPath;
+        String localUrl = "http://localhost:" + port + contextPath;
+
+        printColorfulBanner(appName, new Date(), ip, hostName, port, contextPath, localUrl, baseUrl);
+    }
+
+    private void printColorfulBanner(String appName, Date startTime, String ip,
+                                     String hostName, String port, String contextPath,
+                                     String localUrl, String baseUrl) {
+
+        // 顶部边框
+        System.out.println(BLUE + "╔══════════════════════════════════════════════════════════════════╗" + RESET);
+
+        // 标题行
+        System.out.println(BLUE + "║" + BG_BLUE + WHITE + BOLD +
+                "                    🚀 应用启动完成                    " +
+                RESET + BLUE + "║" + RESET);
+
+        System.out.println(BLUE + "╠══════════════════════════════════════════════════════════════════╣" + RESET);
+
+        // 应用信息行
+        printInfoLine("📱 应用名称", GREEN + BOLD + appName + RESET);
+        printInfoLine("⏰ 启动时间", YELLOW + startTime.toString() + RESET);
+        printInfoLine("📍 服务器IP", CYAN + ip + RESET);
+        printInfoLine("💻 主机名称", PURPLE + hostName + RESET);
+        printInfoLine("🔌 服务端口", RED + BOLD + port + RESET);
+        printInfoLine("📂 上下文路径", contextPath.isEmpty() ? GREEN + "/" + RESET : GREEN + contextPath + RESET);
+
+        System.out.println(BLUE + "╠══════════════════════════════════════════════════════════════════╣" + RESET);
+
+        // 访问地址标题
+        System.out.println(BLUE + "║" + BG_GREEN + BLACK + BOLD +
+                "                   🌐 访问地址信息                   " +
+                RESET + BLUE + "║" + RESET);
+
+        // 访问地址
+        printUrlLine("💻 本地访问", YELLOW + UNDERLINE + localUrl + RESET);
+        printUrlLine("🌍 网络访问", YELLOW + UNDERLINE + baseUrl + RESET);
+
+        // 底部边框
+        System.out.println(BLUE + "╚══════════════════════════════════════════════════════════════════╝" + RESET);
+        System.out.println();
+    }
+
+    private void printInfoLine(String label, String value) {
+        String line = String.format("║ " + CYAN + "%-12s" + RESET + " %-50s ║",
+                label, value);
+        System.out.println(BLUE + line + RESET);
+    }
+
+    private void printUrlLine(String label, String url) {
+        // 移除URL中的颜色代码来计算长度
+        String plainUrl = url.replaceAll("\u001B\\[[;\\d]*m", "");
+        int padding = 58 - plainUrl.length();
+
+        String line = String.format("║    " + GREEN + "%-8s" + RESET + " %s%" + padding + "s║",
+                label, url, "");
+        System.out.println(BLUE + line + RESET);
+    }
+}
+
+
+..........................................简化颜色.......................................................................
+
+package com.as.ky.omniscient.config;
+
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.env.Environment;
+import org.springframework.stereotype.Component;
+
+import java.net.InetAddress;
+import java.util.Date;
+
+/**
+ * @ClassName ServerInfoApplicationRunner
+ * @Description TODO
+ * @Author ***shenjinwen***
+ * @Date 2025/12/11
+ * @Version 1.0
+ */
+@Component
+public class ServerInfoApplicationRunner implements ApplicationRunner {
+    private final Environment environment;
+
+    public ServerInfoApplicationRunner(Environment environment) {
+        this.environment = environment;
+    }
+
+    // 简化颜色定义
+    private static final String RESET = "\u001B[0m";
+    private static final String GREEN = "\u001B[32m";
+    private static final String YELLOW = "\u001B[33m";
+    private static final String BLUE = "\u001B[34m";
+    private static final String CYAN = "\u001B[36m";
+    private static final String BOLD = "\u001B[1m";
+
+    @Override
+    public void run(org.springframework.boot.ApplicationArguments args) throws Exception {
+        String port = environment.getProperty("server.port", "8080");
+        String contextPath = environment.getProperty("server.servlet.context-path", "");
+        String appName = environment.getProperty("spring.application.name", "omniscient");
+
+        String ip = InetAddress.getLocalHost().getHostAddress();
+        String hostName = InetAddress.getLocalHost().getHostName();
+
+        String baseUrl = "http://" + ip + ":" + port + contextPath;
+        String localUrl = "http://localhost:" + port + contextPath;
+
+        printSimpleColorBanner(appName, ip, hostName, port, contextPath, localUrl, baseUrl);
+    }
+
+    private void printSimpleColorBanner(String appName, String ip, String hostName,
+                                        String port, String contextPath,
+                                        String localUrl, String baseUrl) {
+
+        System.out.println();
+        System.out.println(BLUE + BOLD + "╔══════════════════════════════════════════════════════════════════╗" + RESET);
+        System.out.println(BLUE + BOLD + "║" + YELLOW + "                         🚀 " + appName + " 启动成功                      " + BLUE + BOLD + "║" + RESET);
+        System.out.println(BLUE + BOLD + "╠══════════════════════════════════════════════════════════════════╣" + RESET);
+
+        System.out.println(BLUE + BOLD + "║ " + CYAN + "📍 服务器IP: " + GREEN + ip + getSpaces(50 - ip.length()) + BLUE + BOLD + "║" + RESET);
+        System.out.println(BLUE + BOLD + "║ " + CYAN + "💻 主机名称: " + GREEN + hostName + getSpaces(50 - hostName.length()) + BLUE + BOLD + "║" + RESET);
+        System.out.println(BLUE + BOLD + "║ " + CYAN + "🔌 服务端口: " + YELLOW + BOLD + port + getSpaces(50 - port.length()) + BLUE + BOLD + "║" + RESET);
+        System.out.println(BLUE + BOLD + "║ " + CYAN + "📂 上下文: " + GREEN + (contextPath.isEmpty() ? "/" : contextPath) + getSpaces(51 - contextPath.length()) + BLUE + BOLD + "║" + RESET);
+
+        System.out.println(BLUE + BOLD + "╠══════════════════════════════════════════════════════════════════╣" + RESET);
+
+        System.out.println(BLUE + BOLD + "║ " + YELLOW + "🌐 访问地址:" + getSpaces(51) + BLUE + BOLD + "║" + RESET);
+        System.out.println(BLUE + BOLD + "║   " + CYAN + "本地: " + YELLOW + localUrl + getSpaces(54 - localUrl.length()) + BLUE + BOLD + "║" + RESET);
+        System.out.println(BLUE + BOLD + "║   " + CYAN + "网络: " + YELLOW + baseUrl + getSpaces(54 - baseUrl.length()) + BLUE + BOLD + "║" + RESET);
+
+        System.out.println(BLUE + BOLD + "╚══════════════════════════════════════════════════════════════════╝" + RESET);
+        System.out.println();
+    }
+
+    private String getSpaces(int count) {
+        if (count <= 0) return "";
+        StringBuilder spaces = new StringBuilder();
+        for (int i = 0; i < count; i++) {
+            spaces.append(" ");
+        }
+        return spaces.toString();
+    }
+}
+
+.........................................彩虹颜色........................................................................
+
+package com.as.ky.omniscient.config;
+
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.env.Environment;
+import org.springframework.stereotype.Component;
+
+import java.net.InetAddress;
+import java.util.Date;
+
+/**
+ * @ClassName ServerInfoApplicationRunner
+ * @Description TODO
+ * @Author ***shenjinwen***
+ * @Date 2025/12/11
+ * @Version 1.0
+ */
+@Component
+public class ServerInfoApplicationRunner implements ApplicationRunner {
+    private final Environment environment;
+
+    public ServerInfoApplicationRunner(Environment environment) {
+        this.environment = environment;
+    }
+
+    // 彩虹颜色序列
+    private static final String[] RAINBOW_COLORS = {
+            "\u001B[31m", // 红
+            "\u001B[33m", // 黄
+            "\u001B[32m", // 绿
+            "\u001B[36m", // 青
+            "\u001B[34m", // 蓝
+            "\u001B[35m"  // 紫
+    };
+    private static final String RESET = "\u001B[0m";
+    private static final String BOLD = "\u001B[1m";
+
+    @Override
+    public void run(org.springframework.boot.ApplicationArguments args) throws Exception {
+        String port = environment.getProperty("server.port", "8080");
+        String contextPath = environment.getProperty("server.servlet.context-path", "");
+        String appName = environment.getProperty("spring.application.name", "omniscient");
+
+        String ip = InetAddress.getLocalHost().getHostAddress();
+        String hostName = InetAddress.getLocalHost().getHostName();
+
+        printRainbowBanner(appName, ip, hostName, port, contextPath);
+    }
+
+    private void printRainbowBanner(String appName, String ip, String hostName,
+                                    String port, String contextPath) {
+
+        System.out.println();
+
+        // 彩虹标题
+        String title = "✨ " + appName + " 服务启动成功 ✨";
+        printRainbowText(title);
+
+        // 信息行
+        printColoredLine("🌐 服务器地址", ip + ":" + port + (contextPath.isEmpty() ? "" : contextPath), 0);
+        printColoredLine("💻 本地访问", "http://localhost:" + port + (contextPath.isEmpty() ? "" : contextPath), 1);
+        printColoredLine("🚀 启动状态", "服务运行中...", 2);
+        printColoredLine("⏰ 启动时间", new java.util.Date().toString(), 3);
+
+        System.out.println();
+    }
+
+    private void printRainbowText(String text) {
+        char[] chars = text.toCharArray();
+        for (int i = 0; i < chars.length; i++) {
+            String color = RAINBOW_COLORS[i % RAINBOW_COLORS.length];
+            System.out.print(color + BOLD + chars[i] + RESET);
+        }
+        System.out.println();
+    }
+
+    private void printColoredLine(String label, String value, int colorIndex) {
+        String color = RAINBOW_COLORS[colorIndex % RAINBOW_COLORS.length];
+        System.out.println(color + "  " + label + ": " + BOLD + value + RESET);
+    }
+}
